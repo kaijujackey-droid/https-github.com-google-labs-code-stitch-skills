@@ -64,6 +64,6 @@ fileInput.onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.typ
 Object.keys(defaults).forEach(k=>$(k).addEventListener('input',()=>{const el=$(k);$(k+'Val').textContent=k==='warmth'||k==='softness'?el.value:el.value+'%';apply()}));
 document.querySelectorAll('.preset').forEach(btn=>btn.onclick=()=>{if(!originalUrl)return;setValues(presets[btn.dataset.preset]);btn.classList.add('active')});
 $('resetBtn').onclick=()=>{facePoints=null;$('skin').value=35;$('skinVal').textContent='35%';setValues(defaults);$('status').textContent='已重置全部效果'};
-$('downloadBtn').onclick=()=>{if(!img.naturalWidth)return;const canvas=renderExport();const a=document.createElement('a');a.download='beauty-studio-natural.png';a.href=canvas.toDataURL('image/png');a.click()}const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const b=$('brightness').value,c=$('contrast').value,s=$('saturation').value,w=Number($('warmth').value),f=Number($('softness').value);ctx.filter='brightness('+b+'%) contrast('+c+'%) saturate('+s+'%) sepia('+Math.max(0,w)/100+') hue-rotate('+(-Math.min(0,w))+'deg) blur('+(f*.12)+'px)';ctx.drawImage(img,0,0);const a=document.createElement('a');a.download='beauty-studio-edited.png';a.href=canvas.toDataURL('image/png');a.click()};
+$('downloadBtn').onclick=()=>{if(!img.naturalWidth)return;const canvas=renderExport();const a=document.createElement('a');a.download='beauty-studio-natural.png';a.href=canvas.toDataURL('image/png');a.click()};
 </script>
 </body></html>
